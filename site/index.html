@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Forms Frontend - zamień brzydki formularz w profesjonalny</title>
+    <meta name="description" content="Darmowy frontend do Google Forms. Zamień domyślny formularz Google w profesjonalny, ładny formularz kontaktowy. Zero frameworków, zero backendu.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+    <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-soft: #6366f110;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --green: #10b981;
+  --green-soft: #10b98110;
+  --radius: 12px;
+  --font: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+/* Nav */
+.nav { border-bottom:1px solid var(--border); background:var(--surface); }
+.nav .wrap { max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; }
+.nav-brand { font-weight:700; font-size:.95rem; color:var(--text); text-decoration:none; display:flex; align-items:center; gap:8px; }
+.nav-links { display:flex; gap:8px; }
+.nav-links a { padding:7px 14px; border-radius:8px; font-size:.82rem; font-weight:500; color:var(--text-secondary); text-decoration:none; transition:all .2s; }
+.nav-links a:hover { color:var(--text); background:var(--bg); }
+.nav-links .btn { background:var(--accent); color:#fff; }
+.nav-links .btn:hover { background:var(--accent-hover); color:#fff; }
+
+/* Sections */
+.wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+section { padding:72px 0; }
+.section-label { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+h1 { font-size:clamp(2rem,4.5vw,3rem); font-weight:800; line-height:1.15; letter-spacing:-.02em; margin-bottom:16px; }
+h2 { font-size:1.6rem; font-weight:700; letter-spacing:-.01em; margin-bottom:10px; }
+h3 { font-size:1rem; font-weight:600; margin-bottom:6px; }
+.subtitle { font-size:1.1rem; color:var(--text-secondary); font-weight:300; max-width:540px; margin-bottom:32px; }
+
+/* Hero */
+.hero { padding:100px 0 60px; }
+.hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+.hero-cta { display:flex; gap:12px; margin-top:8px; }
+.hero-cta a { display:inline-flex; align-items:center; gap:6px; padding:12px 24px; border-radius:10px; font-size:.9rem; font-weight:600; text-decoration:none; transition:all .2s; }
+.hero-cta .primary { background:var(--accent); color:#fff; }
+.hero-cta .primary:hover { background:var(--accent-hover); transform:translateY(-1px); }
+.hero-cta .secondary { border:1.5px solid var(--border-strong); color:var(--text); }
+.hero-cta .secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+/* Demo form */
+.demo-frame { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px; box-shadow:0 8px 30px rgba(0,0,0,.06); }
+.demo-frame .form-header { text-align:center; margin-bottom:24px; }
+.demo-frame .form-header h3 { font-size:1.2rem; color:var(--text); }
+.demo-frame .form-header p { font-size:.85rem; color:var(--text-secondary); }
+.demo-field { margin-bottom:16px; }
+.demo-field label { display:block; font-size:.82rem; font-weight:600; margin-bottom:6px; color:var(--text); }
+.demo-field input, .demo-field textarea, .demo-field select { width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:.9rem; font-family:var(--font); color:var(--text); transition:border-color .2s; background:var(--surface); }
+.demo-field input:focus, .demo-field textarea:focus, .demo-field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.demo-field textarea { min-height:80px; resize:vertical; }
+.demo-btn { width:100%; padding:12px; background:var(--accent); color:#fff; border:none; border-radius:8px; font-size:.9rem; font-weight:600; cursor:pointer; font-family:var(--font); transition:background .2s; margin-top:8px; }
+.demo-btn:hover { background:var(--accent-hover); }
+.demo-badge { text-align:center; margin-top:12px; font-size:.72rem; color:var(--text-muted); }
+
+/* Comparison */
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:32px; }
+.compare-card { border:1px solid var(--border); border-radius:var(--radius); padding:24px; text-align:center; }
+.compare-card.bad { background:#fef2f2; border-color:#fecaca; }
+.compare-card.good { background:#f0fdf4; border-color:#bbf7d0; }
+.compare-card .tag { display:inline-block; padding:3px 10px; border-radius:20px; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:12px; }
+.compare-card.bad .tag { background:#fee2e2; color:#dc2626; }
+.compare-card.good .tag { background:#dcfce7; color:#16a34a; }
+.compare-card img { width:100%; border-radius:8px; border:1px solid var(--border); margin-top:12px; }
+.compare-card p { font-size:.85rem; color:var(--text-secondary); margin-top:10px; }
+
+/* Features */
+.features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.feature { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; transition:border-color .2s; }
+.feature:hover { border-color:var(--accent); }
+.feature-icon { width:36px; height:36px; border-radius:8px; background:var(--accent-soft); display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:1.1rem; }
+.feature p { font-size:.82rem; color:var(--text-secondary); }
+
+/* Steps */
+.steps { display:flex; flex-direction:column; gap:16px; margin-top:24px; }
+.step { display:flex; gap:16px; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 24px; }
+.step-num { flex-shrink:0; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
+.step-text h3 { font-size:.9rem; }
+.step-text p { font-size:.82rem; color:var(--text-secondary); }
+
+/* Code */
+.code-block { background:#1a1a2e; color:#c4b5fd; padding:18px 22px; border-radius:var(--radius); font-family:var(--mono); font-size:.78rem; line-height:1.7; overflow-x:auto; white-space:pre; margin-top:16px; }
+.code-block .c { color:#6b7280; }
+.code-block .g { color:var(--green); }
+
+/* Divider */
+.divider { height:1px; background:var(--border); }
+
+/* CTA */
+.cta-box { background:var(--accent); color:#fff; border-radius:16px; padding:48px; text-align:center; }
+.cta-box h2 { color:#fff; }
+.cta-box p { color:rgba(255,255,255,.8); max-width:460px; margin:0 auto 24px; }
+.cta-box a { display:inline-flex; align-items:center; gap:6px; padding:14px 28px; background:#fff; color:var(--accent); border-radius:10px; font-weight:700; text-decoration:none; transition:transform .2s; }
+.cta-box a:hover { transform:translateY(-2px); }
+
+/* Footer */
+footer { padding:32px 0; border-top:1px solid var(--border); text-align:center; }
+footer p { font-size:.8rem; color:var(--text-muted); }
+footer a { color:var(--text-secondary); text-decoration:none; }
+footer a:hover { color:var(--accent); }
+
+@media (max-width:768px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .comparison { grid-template-columns:1fr; }
+  .hero-cta { flex-direction:column; }
+  .nav-links .hide-m { display:none; }
+}
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="nav-brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Google Forms Frontend
+    </a>
+    <div class="nav-links">
+      <a href="#jak-to-dziala" class="hide-m">Jak to działa</a>
+      <a href="#funkcje" class="hide-m">Funkcje</a>
+      <a href="generator.html" class="btn">Generator</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="section-label">Darmowe narzędzie</div>
+        <h1>Zamień brzydki formularz Google w profesjonalny</h1>
+        <p class="subtitle">Piękny, responsywny frontend do Google Forms. Wklejasz URL formularza, dostajesz gotowy kod. Zero backendu, zero frameworków, zero kosztów.</p>
+        <div class="hero-cta">
+          <a href="generator.html" class="primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Wygeneruj formularz
+          </a>
+          <a href="#jak-to-dziala" class="secondary">Jak to działa?</a>
+        </div>
+      </div>
+      <div>
+        <div class="demo-frame">
+          <div class="form-header">
+            <h3>Formularz kontaktowy</h3>
+            <p>Tak będzie wyglądał Twój formularz</p>
+          </div>
+          <div class="demo-field">
+            <label>Imię i nazwisko</label>
+            <input type="text" placeholder="Jan Kowalski" readonly>
+          </div>
+          <div class="demo-field">
+            <label>Email</label>
+            <input type="email" placeholder="jan@example.com" readonly>
+          </div>
+          <div class="demo-field">
+            <label>Wiadomość</label>
+            <textarea placeholder="Twoja wiadomość..." readonly></textarea>
+          </div>
+          <button class="demo-btn" onclick="this.textContent='Wysłano!';this.style.background='#10b981';setTimeout(()=>{this.textContent='Wyślij';this.style.background=''},1500)">Wyślij</button>
+          <div class="demo-badge">Dane trafiają do Twojego Google Forms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Problem -->
+<section>
+  <div class="wrap">
+    <div class="section-label">Problem</div>
+    <h2>Domyślne formularze Google wyglądają... słabo</h2>
+    <p class="subtitle">Nie pasują do Twojej strony, nie możesz zmienić designu, nie możesz osadzić ich bez iframe'a. A Ty potrzebujesz profesjonalnego formularza kontaktowego.</p>
+    <div class="comparison">
+      <div class="compare-card bad">
+        <span class="tag">Domyślny Google Forms</span>
+        <p>Generyczny design, obcy branding, iframe z scrollbarem. Wygląda jak... formularz Google.</p>
+      </div>
+      <div class="compare-card good">
+        <span class="tag">Z Google Forms Frontend</span>
+        <p>Twój design, Twoje kolory, pełna kontrola. Dane nadal trafiają do Google Forms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- How it works -->
+<section id="jak-to-dziala">
+  <div class="wrap">
+    <div class="section-label">Jak to działa</div>
+    <h2>3 kroki do profesjonalnego formularza</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h3>Stwórz formularz w Google Forms</h3>
+          <p>Dodaj pytania, typy pól, walidacje - tak jak zawsze.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h3>Użyj generatora</h3>
+          <p>Wklej URL formularza do <a href="generator.html" style="color:var(--accent)">generatora</a>. Automatycznie wykryje pola i wygeneruje config.js.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h3>Wrzuć na swoją stronę</h3>
+          <p>4 pliki (HTML + CSS + JS + config). Hostuj gdziekolwiek - GitHub Pages, Netlify, własny serwer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="code-block"><span class="c">&lt;!-- To jest cały potrzebny HTML --&gt;</span>
+&lt;link rel="stylesheet" href="<span class="g">styles.css</span>"&gt;
+&lt;div id="formFields"&gt;&lt;/div&gt;
+&lt;script src="<span class="g">config.js</span>"&gt;&lt;/script&gt;
+&lt;script src="<span class="g">app.js</span>"&gt;&lt;/script&gt;</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Features -->
+<section id="funkcje">
+  <div class="wrap">
+    <div class="section-label">Funkcje</div>
+    <h2>Wszystko czego potrzebujesz</h2>
+    <p class="subtitle">Pełna kontrola nad wyglądem, zero zależności, dane bezpiecznie w Google.</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">&#127912;</div>
+        <h3>Pełna personalizacja</h3>
+        <p>Zmień kolory, fonty, layout. Twój formularz, Twój design.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#128241;</div>
+        <h3>Responsywny</h3>
+        <p>Wygląda świetnie na telefonie, tablecie i desktopie.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#9889;</div>
+        <h3>Zero frameworków</h3>
+        <p>Czysty HTML, CSS i JavaScript. Brak npm, brak Reacta, brak buildu.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#128274;</div>
+        <h3>Prywatność</h3>
+        <p>Dane wysłane bezpośrednio do Google Forms. Brak pośredników.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#128221;</div>
+        <h3>10 typów pól</h3>
+        <p>Text, email, tel, data, czas, textarea, select, radio, checkbox, skala liniowa.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#128295;</div>
+        <h3>Auto-generator</h3>
+        <p>Wklej URL Google Form i dostaniesz gotową konfigurację. Zero ręcznej pracy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Gotowy na ładny formularz?</h2>
+      <p>Wygeneruj konfigurację w 30 sekund. Darmowe, bez rejestracji.</p>
+      <a href="generator.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Uruchom generator
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://techskills.academy">TechSkills Academy</a> &middot;
+      <a href="https://github.com/jurczykpawel">GitHub</a> &middot;
+      <a href="/LICENSE">MIT License</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

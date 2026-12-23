@@ -1,0 +1,41 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/test.yml
+
+  deploy:
+    needs: tests
+    # Forks have neither our Cloudflare project nor its secrets.
+    if: github.ref == 'refs/heads/main' && github.repository == 'jurczykpawel/google-forms-frontend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=forms-techskills-academy --branch=main
+      - name: Check that the live app.js equals the committed one
+        run: |
+          end=$((SECONDS + 90))
+          until curl -fsS --max-time 10 https://forms.techskills.academy/app.js -o "$RUNNER_TEMP/app.js" && cmp -s "$RUNNER_TEMP/app.js" site/app.js; do
+            if [ "$SECONDS" -ge "$end" ]; then echo '::error::The live app.js differs from site/app.js'; exit 1; fi
+            sleep 5
+          done
