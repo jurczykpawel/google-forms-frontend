@@ -18,5 +18,5 @@ python3 -m http.server 8000 --directory site
 ## Pull requests
 
 1. Add a failing test for the change, then make it pass.
-2. Keep the pages free of dependencies and build steps.
+2. Keep the pages free of build steps and avoid adding dependencies beyond the generator’s existing JSZip and ALTCHA libraries.
 3. Describe what the user will notice and add a line to `CHANGELOG.md`.

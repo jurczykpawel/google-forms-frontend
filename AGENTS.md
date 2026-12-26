@@ -15,7 +15,7 @@ A static page on top of a Google Form, plus a generator that builds it. Live at 
 
 ## Rules
 
-- No build step and no runtime dependencies in `site/`; `playwright` is the only development dependency.
+- Publish `site/` without a build step. The generator loads JSZip 3.10.1 from jsDelivr to create ZIP files and loads the local ALTCHA widget only on `forms.techskills.academy`. Playwright is the only development dependency.
 - Anything that talks to our own services runs only on `forms.techskills.academy` (`emailGate` in `generator.html`), so that other copies work without us.
 - `app.js` must send what Google's own page sends; `tests/submit.test.mjs` compares the two.
 - The generated `index.html` lives in `generator.html`, and `README.md` shows a hand-written copy: change both together.
